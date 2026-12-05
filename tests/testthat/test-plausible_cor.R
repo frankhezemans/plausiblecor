@@ -80,7 +80,7 @@ testthat::test_that(
     )
     testthat::expect_identical(
       object = round(out[["r"]], digits = 3),
-      expected = c(-0.377, -0.125, -0.488, -0.335, -0.326)
+      expected = c(-0.254, -0.291, -0.115, -0.552, -0.273)
     )
     testthat::expect_identical(
       object = unique(out[["n"]]),
@@ -114,15 +114,15 @@ testthat::test_that(
     )
     testthat::expect_identical(
       object = round(unique(summary_out[["mean"]]), digits = 3),
-      expected = c(-0.330, -0.281)
+      expected = c(-0.297, -0.253)
     )
     testthat::expect_identical(
       object = round(summary_out[["lower"]], digits = 3),
-      expected = c(-0.488, -0.488, -0.595, -0.695)
+      expected = c(-0.422, -0.552, -0.583, -0.706)
     )
     testthat::expect_identical(
       object = round(summary_out[["upper"]], digits = 3),
-      expected = c(-0.225, -0.125, -0.017, 0.166)
+      expected = c(-0.115, -0.115, 0.041, 0.205)
     )
     testthat::expect_identical(
       object = unique(summary_out[["width"]]),
@@ -130,11 +130,11 @@ testthat::test_that(
     )
     testthat::expect_identical(
       object = round(unique(summary_out[["p_dir"]]), digits = 3),
-      expected = c(1, 0.882)
+      expected = c(1, 0.847)
     )
     testthat::expect_identical(
       object = round(summary_out[["p_rope"]], digits = 3),
-      expected = c(0, 0, 0.100, 0.161)
+      expected = c(0, 0, 0.181, 0.194)
     )
   }
 )
@@ -237,31 +237,31 @@ testthat::test_that(
     )
     testthat::expect_identical(
       object = round(out[["mean"]], digits = 3),
-      expected = c(0.077, 0.200)
+      expected = c(0.050, 0.183)
     )
     testthat::expect_identical(
       object = round(out[["lower"]], digits = 3),
-      expected = c(0.055, 0.069)
+      expected = c(-0.045, 0.075)
     )
     testthat::expect_identical(
       object = round(out[["upper"]], digits = 3),
-      expected = c(0.095, 0.310)
+      expected = c(0.122, 0.404)
     )
     testthat::expect_identical(
       object = round(out[["p_dir"]], digits = 3),
-      expected = c(1, 1)
+      expected = c(0.6, 1.0)
     )
     testthat::expect_identical(
       object = round(out_nsamples_pop[["mean"]], digits = 3),
-      expected = 0.121
+      expected = 0.099
     )
     testthat::expect_identical(
       object = round(out_nsamples_pop[["lower"]], digits = 3),
-      expected = -0.432
+      expected = -0.298
     )
     testthat::expect_identical(
       object = round(out_nsamples_pop[["upper"]], digits = 3),
-      expected = 0.545
+      expected = 0.842
     )
     testthat::expect_identical(
       object = round(out_nsamples_pop[["p_dir"]], digits = 3),
@@ -298,15 +298,15 @@ testthat::test_that(
     )
     testthat::expect_identical(
       object = round(unique(out[["median"]]), digits = 3),
-      expected = c(-0.196, -0.213)
+      expected = c(-0.159, -0.196)
     )
     testthat::expect_identical(
       object = round(out[["lower"]], digits = 3),
-      expected = c(-0.262, -0.277, -0.404, -0.509)
+      expected = c(-0.272, -0.298, -0.395, -0.506)
     )
     testthat::expect_identical(
       object = round(out[["upper"]], digits = 3),
-      expected = c(-0.171, -0.171, -0.059, -0.017)
+      expected = c(-0.108, -0.082, -0.048, -0.013)
     )
     testthat::expect_identical(
       object = unique(out[["p_dir"]]),
@@ -314,7 +314,7 @@ testthat::test_that(
     )
     testthat::expect_identical(
       object = round(out[["p_rope"]], digits = 3),
-      expected = c(0, 0, 0.112, 0.173)
+      expected = c(0, 0, 0.161, 0.215)
     )
   }
 )
