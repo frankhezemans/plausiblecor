@@ -150,7 +150,7 @@ testthat::test_that(
       covariate_data = plausiblecor::Forstmann_fMRI
     )
     summary_out <- summary(out)
-    population_plot <- plot(out, type = "population")
+    population_plot <- plot(out, type = "population", rng_seed = 123L)
     sample_plot <- plot(out, type = "sample")
     sample_plot_hist <- plot(out, type = "sample", style = "hist")
     testthat::expect_snapshot(out)
