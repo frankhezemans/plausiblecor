@@ -9,6 +9,7 @@
 experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 [![License: GPL
 v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+[![R-CMD-check](https://github.com/frankhezemans/plausiblecor/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/frankhezemans/plausiblecor/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
 The R package `plausiblecor` provides tools to test correlations between
@@ -87,8 +88,8 @@ summary(caution_striatum_cor, rope_range = c(-0.1, 0.1))
 #> # A tibble: 2 × 6
 #>   type         mean  lower  upper p_dir p_rope
 #>   <fct>       <dbl>  <dbl>  <dbl> <dbl>  <dbl>
-#> 1 sample     -0.326 -0.510 -0.136 0.999  0    
-#> 2 population -0.277 -0.683  0.155 0.887  0.164
+#> 1 sample     -0.310 -0.520 -0.102 0.997  0    
+#> 2 population -0.263 -0.679  0.177 0.871  0.178
 
 # illustrate the posterior distribution at the population level
 plot(caution_striatum_cor)

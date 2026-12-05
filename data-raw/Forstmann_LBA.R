@@ -53,10 +53,10 @@ design_forstmann <- EMC2::design(
 
 # Note the resulting design matrix for parameter B:
 # $B
-# E B B_Espeed_vs_avg B_Eneut_vs_acc
-# speed 1            0.50            0.0
-# neutral 1           -0.25            0.5
-# accuracy 1           -0.25           -0.5
+# E         B   B_Espeed_vs_avg   B_Eneut_vs_acc
+# speed     1   0.50              0.0
+# neutral   1   -0.25             0.5
+# accuracy  1   -0.25             -0.5
 #
 # Hence, the column "B" represents the intercept; the column "B_Espeed_vs_avg"
 # represents the effect of speed relative to both neutral and accuracy; and the
@@ -83,29 +83,26 @@ emc_forstmann <- EMC2::make_emc(
   data = EMC2::forstmann,
   design = design_forstmann,
   type = "standard",
-  n_chains = 4,
+  n_chains = 6,
   prior_list = prior_forstmann
 )
 
 # NB following will take anywhere between a couple of minutes to several hours
 # to run, depending on the capabilities of your machine
-fit_forstmann <- EMC2::fit(
-  emc = emc_forstmann,
-  iter = 1500#,
-  # fileName = "data-raw/Forstmann_EMC2_fit.RData"
-)
+fit_forstmann <- EMC2::fit(emc = emc_forstmann)
 
 # diagnostics for group-level parameters:
 # R-hats all practically equal to 1; effective sample sizes well over 1000 per
-# parameter.
+# parameter. good prior-to-posterior updating
 summary(fit_forstmann, selection = "mu")
 summary(fit_forstmann, selection = "sigma2")
+EMC2::plot_pars(fit_forstmann)
 
 # group-level hypothesis test: effect of speed condition (relative to both
 # neutral and accuracy conditions) on distance to threshold.
 # extremely strong evidence in favour of an effect: distance to threshold is
 # strongly reduced in the speed condition.
-hypothesis(
+EMC2::hypothesis(
   emc = fit_forstmann,
   parameter = "B_Espeed_vs_avg",
   selection = "mu"
@@ -113,7 +110,7 @@ hypothesis(
 
 # extract posterior samples of participant-level parameters, and wrangle to
 # obtain measures of speed effect on response caution, as in Forstmann et al.
-Forstmann_LBA <- parameters(
+Forstmann_LBA <- EMC2::parameters(
   x = fit_forstmann,
   selection = "alpha"
 ) %>%
