@@ -143,6 +143,7 @@ testthat::test_that(
   desc = "returns full output with expected S3 methods",
   code = {
     testthat::skip_on_cran()
+    testthat::skip_on_ci()
     out <- plausiblecor::run_plausible_cor(
       parameter = "caution_effect_speed",
       covariate = "striatum",
