@@ -6,3 +6,5 @@
 .httr-oauth
 .DS_Store
 .quarto
+# output of test that is ignored on GitHub:
+tests/testthat/_snaps/plausible_cor/

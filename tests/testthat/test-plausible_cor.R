@@ -274,24 +274,53 @@ testthat::test_that(
 testthat::test_that(
   desc = "non-default methods",
   code = {
-    out_a <- plausiblecor::run_plausible_cor(
-      parameter = "caution_effect_speed",
-      covariate = "striatum",
-      mcmc_data = plausiblecor::Forstmann_LBA,
-      covariate_data = plausiblecor::Forstmann_fMRI,
-      alternative = "less",
-      method = "kendall",
-      n_draws = 5L,
-      rng_seed = 123L
-    )
-    out <- summary(
-      out_a,
-      point_interval_args = list(
-        point_method = "median",
-        interval_method = "qi",
-        interval_width = c(0.8, 0.95)
+    testthat::expect_warning(
+      object = plausiblecor::run_plausible_cor(
+        parameter = "caution_effect_speed",
+        covariate = "striatum",
+        mcmc_data = plausiblecor::Forstmann_LBA,
+        covariate_data = plausiblecor::Forstmann_fMRI,
+        alternative = "less",
+        method = "kendall",
+        n_draws = 5L,
+        rng_seed = 123L
       ),
-      rope_range = c(-0.1, 0.1)
+      regexp = "Normal approximation for Kendall's tau"
+    )
+    out_a <- suppressWarnings(
+      plausiblecor::run_plausible_cor(
+        parameter = "caution_effect_speed",
+        covariate = "striatum",
+        mcmc_data = plausiblecor::Forstmann_LBA,
+        covariate_data = plausiblecor::Forstmann_fMRI,
+        alternative = "less",
+        method = "kendall",
+        n_draws = 5L,
+        rng_seed = 123L
+      )
+    )
+    testthat::expect_warning(
+      object = summary(
+        out_a,
+        point_interval_args = list(
+          point_method = "median",
+          interval_method = "qi",
+          interval_width = c(0.8, 0.95)
+        ),
+        rope_range = c(-0.1, 0.1)
+      ),
+      regexp = "^Second element of `rope_range` exceeds zero"
+    )
+    out <- suppressWarnings(
+      summary(
+        out_a,
+        point_interval_args = list(
+          point_method = "median",
+          interval_method = "qi",
+          interval_width = c(0.8, 0.95)
+        ),
+        rope_range = c(-0.1, 0.1)
+      )
     )
     testthat::expect_named(
       object = out,
